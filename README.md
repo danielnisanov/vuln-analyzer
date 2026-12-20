@@ -11,30 +11,30 @@ A comprehensive static analysis tool for detecting security vulnerabilities in C
 - **Fix Suggestions**: Provides actionable remediation advice
 - **CLI Interface**: Easy-to-use command-line interface
 
-##  Architecture
+## Architecture
 The tool follows a modular architecture with clear separation of concerns:
 
 ```
 vuln-analyzer/
-├── cli.py                     # CLI entry point and orchestration
+├── cli.py                  # CLI entry point and orchestration
+├── setup_model.py          # One-time model download and setup
 ├── models/
-│   └── phi-4/                  # AI model files (after setup)
+│   └── phi-4/              # AI model files (created by setup, not tracked)
 ├── src/
 │   ├── analysis/
-│   │   ├── chunker.py      # AI model integration (Phi-4)
-│   │   ├── extractor.py          # Code chunking and preprocessing
-│   │   ├── heuristics.py        # Vulnerability pattern extraction
-│   │   └── llm_backend.py       # Rule-based analysis engine
+│   │   ├── chunker.py      # Splits large C/C++ files into context-preserving chunks
+│   │   ├── llm_backend.py  # AI-powered analysis (Phi-4, ONNX Runtime)
+│   │   ├── extractor.py    # Parses LLM output into structured vulnerabilities
+│   │   └── heuristics.py   # Rule-based vulnerability detection
 │   └── report/
-│       └── formatter.py        # Report generation and formatting
+│       └── formatter.py    # Text / JSON report generation
 ├── tests/
-│    └── data/                   # Test files
-├── README.md
-├── Report.md
-├── setup_model.py              # Model setup and download script
+│   └── data/               # Sample C/C++ files for testing
 ├── test_offline.py
-└── test_phi4_load.py
-
+├── test_phi4_load.py
+├── Dockerfile
+├── README.md
+└── Report.md
 ```
 
 ### Core Components
@@ -43,7 +43,7 @@ vuln-analyzer/
 2. **ONNXLLMBackend** (`llm_backend.py`): AI-powered analysis using Microsoft's Phi-4 model
 3. **CodeChunker** (`chunker.py`): Intelligent code segmentation for efficient processing
 4. **HeuristicAnalyzer** (`heuristics.py`): Rule-based vulnerability detection
-5. **VulnerabilityExtractor** (`extractor.py`): Pattern matching and vulnerability extraction
+5. **VulnerabilityExtractor** (`extractor.py`): Parses LLM output into structured vulnerability records
 6. **ReportFormatter** (`formatter.py`): Multi-format report generation
 
 ## Offline Operation Guarantee
